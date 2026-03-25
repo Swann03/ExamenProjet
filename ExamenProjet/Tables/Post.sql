@@ -1,0 +1,12 @@
+﻿CREATE TABLE dbo.Post
+(
+    PostId UNIQUEIDENTIFIER NOT NULL DEFAULT NEWID(),
+    Subject VARCHAR(256) NOT NULL,
+    Content NVARCHAR(MAX) NOT NULL,
+    SendDate DATETIME NOT NULL DEFAULT GETDATE(),
+    EmployeeId UNIQUEIDENTIFIER NOT NULL,
+    ProjectId UNIQUEIDENTIFIER NOT NULL,
+    CONSTRAINT PK_Post PRIMARY KEY (PostId),
+    CONSTRAINT [FK_Post_Employee] FOREIGN KEY ([EmployeeId]) REFERENCES [dbo].[Employee] ([EmployeeId]),
+    CONSTRAINT [FK_Post_Project] FOREIGN KEY ([ProjectId]) REFERENCES [dbo].[Project] ([ProjectId])
+);
